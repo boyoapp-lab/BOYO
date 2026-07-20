@@ -1,7 +1,14 @@
+import { View, Text, TextInput, Pressable, StyleSheet } from "react-native";
+import { useState } from "react";
 
-import { View, Text, StyleSheet } from "react-native";
+export default function Voyage() {
 
-export default function VoyageScreen() {
+  const [depart, setDepart] = useState("");
+  const [destination, setDestination] = useState("");
+  const [date, setDate] = useState("");
+  const [kilos, setKilos] = useState("");
+  const [prix, setPrix] = useState("");
+
   return (
     <View style={styles.container}>
 
@@ -9,52 +16,98 @@ export default function VoyageScreen() {
         ✈️ BOYO - Je voyage
       </Text>
 
-      <Text style={styles.text}>
-        Crée ton trajet et propose tes kilos disponibles.
+      <Text style={styles.subtitle}>
+        Propose tes kilos disponibles aux voyageurs
       </Text>
 
-      <Text style={styles.field}>
-        Ville de départ
-      </Text>
+      <TextInput
+        style={styles.input}
+        placeholder="Ville de départ"
+        value={depart}
+        onChangeText={setDepart}
+      />
 
-      <Text style={styles.field}>
-        Destination
-      </Text>
+      <TextInput
+        style={styles.input}
+        placeholder="Destination"
+        value={destination}
+        onChangeText={setDestination}
+      />
 
-      <Text style={styles.field}>
-        Date du voyage
-      </Text>
+      <TextInput
+        style={styles.input}
+        placeholder="Date du voyage"
+        value={date}
+        onChangeText={setDate}
+      />
 
-      <Text style={styles.field}>
-        Kilos disponibles
-      </Text>
+      <TextInput
+        style={styles.input}
+        placeholder="Nombre de kilos disponibles"
+        keyboardType="numeric"
+        value={kilos}
+        onChangeText={setKilos}
+      />
+
+      <TextInput
+        style={styles.input}
+        placeholder="Prix par kilo (€)"
+        keyboardType="numeric"
+        value={prix}
+        onChangeText={setPrix}
+      />
+
+      <Pressable style={styles.button}>
+        <Text style={styles.buttonText}>
+          Publier mon trajet 🚀
+        </Text>
+      </Pressable>
 
     </View>
   );
 }
 
+
 const styles = StyleSheet.create({
+
   container:{
     flex:1,
-    padding:30,
+    padding:20,
     justifyContent:"center",
+    backgroundColor:"#ffffff"
   },
 
   title:{
-    fontSize:28,
+    fontSize:26,
     fontWeight:"bold",
-    marginBottom:30,
+    textAlign:"center",
+    marginBottom:10
   },
 
-  text:{
-    fontSize:18,
-    marginBottom:30,
+  subtitle:{
+    textAlign:"center",
+    marginBottom:20
   },
 
-  field:{
+  input:{
     borderWidth:1,
-    padding:15,
-    marginBottom:15,
+    borderColor:"#ccc",
     borderRadius:10,
+    padding:12,
+    marginBottom:12
+  },
+
+  button:{
+    backgroundColor:"#000",
+    padding:15,
+    borderRadius:10,
+    marginTop:10
+  },
+
+  buttonText:{
+    color:"#fff",
+    textAlign:"center",
+    fontWeight:"bold"
   }
+
 });
