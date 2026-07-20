@@ -15,31 +15,24 @@ export default function HomeScreen() {
         Expédiez en toute confiance.
       </Text>
 
-      <Pressable 
-  style={styles.button}
-  onPress={() => router.push("/voyage")}
->
-  <Pressable
-  style={styles.button}
-  onPress={() => {
-    console.log("Clic JE VOYAGE");
-    router.push("/voyage");
-  }}
->
-  <Text style={styles.buttonText}>
-    JE VOYAGE
-  </Text>
-</Pressable>
-
-      <Pressable style={styles.button}>
+      <Pressable
+        style={styles.button}
+        onPress={() => router.push("/voyage")}
+      >
         <Text style={styles.buttonText}>
-          J'EXPÉDIE
+          ✈️ JE VOYAGE
         </Text>
       </Pressable>
 
       <Pressable style={styles.button}>
         <Text style={styles.buttonText}>
-          VOIR LES TRAJETS
+          📦 J'EXPÉDIE
+        </Text>
+      </Pressable>
+
+      <Pressable style={styles.button}>
+        <Text style={styles.buttonText}>
+          🔎 VOIR LES TRAJETS
         </Text>
       </Pressable>
 
