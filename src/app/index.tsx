@@ -19,6 +19,13 @@ export default function HomeScreen() {
   style={styles.button}
   onPress={() => router.push("/voyage")}
 >
+  <Pressable
+  style={styles.button}
+  onPress={() => {
+    console.log("Clic JE VOYAGE");
+    router.push("/voyage");
+  }}
+>
   <Text style={styles.buttonText}>
     JE VOYAGE
   </Text>
