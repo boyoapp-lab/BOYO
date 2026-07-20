@@ -1,65 +1,42 @@
-import { View, Text, TextInput, Pressable, StyleSheet } from "react-native";
-import { useState } from "react";
+import { View, Text, StyleSheet, Pressable } from "react-native";
+import { router } from "expo-router";
 
-export default function Voyage() {
-
-  const [depart, setDepart] = useState("");
-  const [destination, setDestination] = useState("");
-  const [date, setDate] = useState("");
-  const [kilos, setKilos] = useState("");
-  const [prix, setPrix] = useState("");
-
+export default function HomeScreen() {
   return (
     <View style={styles.container}>
 
+      <Text style={styles.logo}>
+        BOYO
+      </Text>
+
       <Text style={styles.title}>
-        ✈️ BOYO - Je voyage
+        Voyagez.{"\n"}
+        Gagnez.{"\n"}
+        Expédiez en toute confiance.
       </Text>
 
-      <Text style={styles.subtitle}>
-        Propose tes kilos disponibles aux voyageurs
-      </Text>
-
-      <TextInput
-        style={styles.input}
-        placeholder="Ville de départ"
-        value={depart}
-        onChangeText={setDepart}
-      />
-
-      <TextInput
-        style={styles.input}
-        placeholder="Destination"
-        value={destination}
-        onChangeText={setDestination}
-      />
-
-      <TextInput
-        style={styles.input}
-        placeholder="Date du voyage"
-        value={date}
-        onChangeText={setDate}
-      />
-
-      <TextInput
-        style={styles.input}
-        placeholder="Nombre de kilos disponibles"
-        keyboardType="numeric"
-        value={kilos}
-        onChangeText={setKilos}
-      />
-
-      <TextInput
-        style={styles.input}
-        placeholder="Prix par kilo (€)"
-        keyboardType="numeric"
-        value={prix}
-        onChangeText={setPrix}
-      />
-
-      <Pressable style={styles.button}>
+      <Pressable
+        style={styles.button}
+        onPress={() => router.push("/voyage")}
+      >
         <Text style={styles.buttonText}>
-          Publier mon trajet 🚀
+          ✈️ JE VOYAGE
+        </Text>
+      </Pressable>
+
+      <Pressable
+        style={styles.button}
+      >
+        <Text style={styles.buttonText}>
+          📦 J'EXPÉDIE
+        </Text>
+      </Pressable>
+
+      <Pressable
+        style={styles.button}
+      >
+        <Text style={styles.buttonText}>
+          🔎 VOIR LES TRAJETS
         </Text>
       </Pressable>
 
@@ -70,44 +47,38 @@ export default function Voyage() {
 
 const styles = StyleSheet.create({
 
-  container:{
-    flex:1,
-    padding:20,
-    justifyContent:"center",
-    backgroundColor:"#ffffff"
+  container: {
+    flex: 1,
+    justifyContent: "center",
+    alignItems: "center",
+    padding: 25,
   },
 
-  title:{
-    fontSize:26,
-    fontWeight:"bold",
-    textAlign:"center",
-    marginBottom:10
+  logo: {
+    fontSize: 50,
+    fontWeight: "bold",
+    marginBottom: 30,
   },
 
-  subtitle:{
-    textAlign:"center",
-    marginBottom:20
+  title: {
+    fontSize: 22,
+    textAlign: "center",
+    marginBottom: 40,
   },
 
-  input:{
-    borderWidth:1,
-    borderColor:"#ccc",
-    borderRadius:10,
-    padding:12,
-    marginBottom:12
+  button: {
+    width: "90%",
+    padding: 18,
+    borderRadius: 12,
+    marginBottom: 15,
+    backgroundColor: "#000",
   },
 
-  button:{
-    backgroundColor:"#000",
-    padding:15,
-    borderRadius:10,
-    marginTop:10
+  buttonText: {
+    color: "white",
+    textAlign: "center",
+    fontSize: 18,
+    fontWeight: "bold",
   },
-
-  buttonText:{
-    color:"#fff",
-    textAlign:"center",
-    fontWeight:"bold"
-  }
 
 });
