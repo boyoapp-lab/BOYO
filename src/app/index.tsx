@@ -1,7 +1,7 @@
-import { View, Text, StyleSheet, Pressable } from "react-native";
+import { View, Text, Pressable, StyleSheet } from "react-native";
 import { router } from "expo-router";
 
-export default function HomeScreen() {
+export default function Index() {
   return (
     <View style={styles.container}>
 
@@ -17,12 +17,11 @@ export default function HomeScreen() {
 
       <Pressable
         style={styles.button}
-        onPress={() => router.push("/voyage")}
-      >
-        <Text style={styles.buttonText}>
-          ✈️ JE VOYAGE
-        </Text>
-      </Pressable>
+        onPress={() => routernpncd BOYO() => router.push("/voyage")}>
+  <Text style={styles.buttonText}>
+    ✈️ JE VOYAGE
+  </Text>
+</Pressable>
 
       <Pressable style={styles.button}>
         <Text style={styles.buttonText}>

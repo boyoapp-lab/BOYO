@@ -1,36 +1,36 @@
-import { NativeTabs } from "expo-router/unstable-native-tabs";
-import { useColorScheme } from "react-native";
+import { StyleSheet, Text, View } from "react-native";
 
-import { Colors } from "@/constants/theme";
-
-export default function AppTabs() {
-  const scheme = useColorScheme();
-  const colors = Colors[scheme === "unspecified" ? "light" : scheme];
-
+export default function HomeScreen() {
   return (
-    <NativeTabs
-      backgroundColor={colors.background}
-      indicatorColor={colors.backgroundElement}
-      labelStyle={{ selected: { color: colors.text } }}
-    >
-      <NativeTabs.Trigger name="index">
-        <NativeTabs.Trigger.Label>
-          Accueil
-        </NativeTabs.Trigger.Label>
-      </NativeTabs.Trigger>
+    <View style={styles.container}>
+      <Text style={styles.title}>
+        BOYO TEST 54
+      </Text>
 
-      <NativeTabs.Trigger name="explore">
-        <NativeTabs.Trigger.Label>
-          Explorer
-        </NativeTabs.Trigger.Label>
-      </NativeTabs.Trigger>
-
-      <NativeTabs.Trigger name="voyage">
-        <NativeTabs.Trigger.Label>
-          Je voyage
-        </NativeTabs.Trigger.Label>
-      </NativeTabs.Trigger>
-
-    </NativeTabs>
+      <Text style={styles.subtitle}>
+        Projet Expo Go SDK 54 connecté.
+      </Text>
+    </View>
   );
 }
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    justifyContent: "center",
+    alignItems: "center",
+    backgroundColor: "#ffffff",
+  },
+
+  title: {
+    fontSize: 24,
+    fontWeight: "bold",
+    color: "#333333",
+  },
+
+  subtitle: {
+    fontSize: 16,
+    color: "#666666",
+    marginTop: 10,
+  },
+});

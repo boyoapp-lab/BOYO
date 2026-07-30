@@ -1,29 +1,13 @@
-import { View, Text, StyleSheet } from "react-native";
+import { View, Text } from "react-native";
 
 export default function Voyage() {
   return (
-    <View style={styles.container}>
-      <Text style={styles.title}>
-        ✈️ PAGE JE VOYAGE BOYO
-      </Text>
-
-      <Text>
-        La navigation fonctionne !
-      </Text>
+    <View>
+      <Text>BOYO TEST VOYAGE</Text>
+      <Text>1</Text>
+      <Text>2</Text>
+      <Text>3</Text>
+      <Text>PUBLIER MON TRAJET</Text>
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    justifyContent: "center",
-    alignItems: "center",
-  },
-
-  title: {
-    fontSize: 25,
-    fontWeight: "bold",
-  },
-
-});
