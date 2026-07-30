@@ -1,246 +1,86 @@
 import React from "react";
-
-import {
-View,
-Text,
-Pressable,
-StyleSheet
-} from "react-native";
-
-import {
-router
-} from "expo-router";
-
-
-export default function Index(){
-
-
-return(
-
-<View style={styles.container}>
-
-
-<Text style={styles.logo}>
-
-🚀 BOYO
-
-</Text>
-
-
-
-<Text style={styles.title}>
-
-VOYAGE UTILE.
-
-</Text>
-
-
-<Text style={styles.title}>
-
-SOLIDARITÉ RÉELLE.
-
-</Text>
-
-
-
-<Text style={styles.subtitle}>
-
-Voyagez. Gagnez. Expédiez en toute confiance.
-
-</Text>
-
-
-
-
-
-<Pressable
-
-style={styles.button}
-
-onPress={()=>router.push("/connexion")}
-
->
-
-<Text style={styles.buttonText}>
-
-🔐 SE CONNECTER
-
-</Text>
-
-</Pressable>
-
-
-
-
-
-<Pressable
-
-style={styles.button}
-
-onPress={()=>router.push("/creer-compte")}
-
->
-
-<Text style={styles.buttonText}>
-
-📝 CRÉER UN COMPTE
-
-</Text>
-
-</Pressable>
-
-
-
-
-
-<Text style={styles.stats}>
-
-+10 000 utilisateurs
-
-{"\n"}
-
-98 % satisfaction
-
-{"\n"}
-
-France • Congo • Sénégal • Mali • Côte d'Ivoire
-
-</Text>
-
-
-
-
-
-<Text style={styles.footer}>
-
-BOYO © 2026
-
-</Text>
-
-
-
-</View>
-
-);
-
+import { View, Text, Pressable, StyleSheet } from "react-native";
+import { router } from "expo-router";
+
+export default function Index() {
+  return (
+    <View style={styles.container}>
+      <Text style={styles.logo}>🚀 BOYO</Text>
+
+      <Text style={styles.title}>
+        VOYAGEZ. GAGNEZ.
+      </Text>
+
+      <Text style={styles.title}>
+        EXPÉDIEZ EN CONFIANCE.
+      </Text>
+
+      <Text style={styles.subtitle}>
+        La plateforme intelligente de partage de kilos voyageurs.
+      </Text>
+
+      <Pressable
+        style={styles.button}
+        onPress={() => router.push("/connexion")}
+      >
+        <Text style={styles.buttonText}>
+          🔐 CONNEXION
+        </Text>
+      </Pressable>
+
+      <Pressable
+        style={styles.button}
+        onPress={() => router.push("/creer-compte")}
+      >
+        <Text style={styles.buttonText}>
+          📝 INSCRIPTION
+        </Text>
+      </Pressable>
+    </View>
+  );
 }
-
-
-
-
 
 const styles = StyleSheet.create({
-
-
-container:{
-
-flex:1,
-
-backgroundColor:"#081120",
-
-padding:20,
-
-alignItems:"center",
-
-justifyContent:"center"
-
-},
-
-
-
-logo:{
-
-fontSize:48,
-
-fontWeight:"900",
-
-color:"#D4AF37",
-
-marginBottom:35
-
-},
-
-
-
-title:{
-
-fontSize:28,
-
-fontWeight:"900",
-
-color:"#D4AF37",
-
-textAlign:"center"
-
-},
-
-
-
-subtitle:{
-
-color:"#FFFFFF",
-
-fontSize:16,
-
-textAlign:"center",
-
-marginVertical:20
-
-},
-
-
-
-button:{
-
-backgroundColor:"#0EA5E9",
-
-width:"100%",
-
-padding:16,
-
-borderRadius:15,
-
-marginTop:12
-
-},
-
-
-
-buttonText:{
-
-color:"#FFFFFF",
-
-fontSize:16,
-
-fontWeight:"bold",
-
-textAlign:"center"
-
-},
-
-
-
-stats:{
-
-color:"#CBD5E1",
-
-fontSize:14,
-
-textAlign:"center",
-
-marginTop:30
-
-},
-
-
-
-footer:{
-
-color:"#FFFFFF",
-
-marginTop:25
-
-}
-
-
+  container: {
+    flex: 1,
+    backgroundColor: "#081120",
+    padding: 25,
+    justifyContent: "center",
+    alignItems: "center",
+  },
+
+  logo: {
+    fontSize: 50,
+    fontWeight: "900",
+    color: "#D4AF37",
+    marginBottom: 30,
+  },
+
+  title: {
+    fontSize: 26,
+    fontWeight: "900",
+    color: "#FFFFFF",
+    textAlign: "center",
+  },
+
+  subtitle: {
+    color: "#CBD5E1",
+    textAlign: "center",
+    marginVertical: 25,
+    fontSize: 16,
+  },
+
+  button: {
+    width: "100%",
+    backgroundColor: "#0EA5E9",
+    padding: 17,
+    borderRadius: 15,
+    marginTop: 15,
+  },
+
+  buttonText: {
+    color: "#FFFFFF",
+    textAlign: "center",
+    fontWeight: "bold",
+  },
 });
